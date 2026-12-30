@@ -2,7 +2,7 @@
 
 ### v0.10.5 (2026-12-30)
 
-* Fix: expand_by_prefix drops trailing variable after multi-byte UTF-8 characters and fails on trailing delimiter or '$' #39 (thanks @xzsxhcs)
+* Fix: expand_by_prefix drops trailing variable after multi-byte UTF-8 characters and fails on trailing delimiter or '$' #39
 
 ### v0.10.4 (2022-08-29)
 
