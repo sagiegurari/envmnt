@@ -511,3 +511,39 @@ fn expand_by_wrapper_prefix_key_not_found() {
 
     assert_eq!("http://127.0.0.1:1234", output);
 }
+
+#[test]
+fn expand_by_prefix_trailing_and_multibyte() {
+    environment::set("TEST_EXPAND_BY_PREFIX_TRAILING", "world");
+
+    assert_eq!(
+        "café world",
+        expand_by_prefix("café $TEST_EXPAND_BY_PREFIX_TRAILING", '$', true)
+    );
+    assert_eq!(
+        "world/",
+        expand_by_prefix("$TEST_EXPAND_BY_PREFIX_TRAILING/", '$', true)
+    );
+    assert_eq!(
+        "world:",
+        expand_by_prefix("$TEST_EXPAND_BY_PREFIX_TRAILING:", '$', true)
+    );
+    assert_eq!("price$", expand_by_prefix("price$", '$', true));
+    assert_eq!("price$", expand_by_prefix("price$", '$', false));
+    assert_eq!(
+        "café ",
+        expand_by_prefix(
+            "café $TEST_EXPAND_BY_PREFIX_TRAILING_MISSING",
+            '$',
+            true,
+        )
+    );
+    assert_eq!(
+        "café $TEST_EXPAND_BY_PREFIX_TRAILING_MISSING",
+        expand_by_prefix(
+            "café $TEST_EXPAND_BY_PREFIX_TRAILING_MISSING",
+            '$',
+            false,
+        )
+    );
+}
