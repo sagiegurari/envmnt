@@ -244,7 +244,7 @@ In order to use this library, just add it as a dependency:
 
 ```ini
 [dependencies]
-envmnt = "^0.10.4"
+envmnt = "^0.10.5"
 ```
 
 ## API Documentation

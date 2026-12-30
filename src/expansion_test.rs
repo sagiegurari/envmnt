@@ -532,18 +532,10 @@ fn expand_by_prefix_trailing_and_multibyte() {
     assert_eq!("price$", expand_by_prefix("price$", '$', false));
     assert_eq!(
         "café ",
-        expand_by_prefix(
-            "café $TEST_EXPAND_BY_PREFIX_TRAILING_MISSING",
-            '$',
-            true,
-        )
+        expand_by_prefix("café $TEST_EXPAND_BY_PREFIX_TRAILING_MISSING", '$', true,)
     );
     assert_eq!(
         "café $TEST_EXPAND_BY_PREFIX_TRAILING_MISSING",
-        expand_by_prefix(
-            "café $TEST_EXPAND_BY_PREFIX_TRAILING_MISSING",
-            '$',
-            false,
-        )
+        expand_by_prefix("café $TEST_EXPAND_BY_PREFIX_TRAILING_MISSING", '$', false,)
     );
 }
